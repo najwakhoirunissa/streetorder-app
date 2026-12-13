@@ -4,13 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Keranjang - Coffee Street</title>
-    <style>
-        body { font-family: Arial, sans-serif; max-width: 700px; margin: 0 auto; padding: 16px; }
-        table { width: 100%; border-collapse: collapse; }
-        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; vertical-align: top; }
-        .error { background: #fde8e8; padding: 8px; margin: 8px 0; }
-        button { padding: 6px 12px; }
-    </style>
+        <link rel="stylesheet" href="/css/streetorder.css">
 </head>
 <body>
     <h1>Keranjang</h1>

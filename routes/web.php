@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\AkunController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MenuController;
@@ -27,6 +28,8 @@ Route::get('/checkout', [PesananController::class, 'checkout']);
 Route::post('/checkout', [PesananController::class, 'simpan']);
 Route::get('/pesanan/{nomor}', [PesananController::class, 'status']);
 Route::get('/pesanan/{nomor}/status', [PesananController::class, 'statusJson']);
+Route::post('/pesanan/{nomor}/qris', [PembayaranController::class, 'qris']);
+Route::post('/midtrans/notifikasi', [PembayaranController::class, 'notifikasi']);
 
 // ---------- Login ----------
 Route::get('/login', [AuthController::class, 'form'])->name('login');

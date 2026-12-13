@@ -4,19 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Dashboard Kasir - StreetOrder</title>
-    <style>
-        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 16px; }
-        .atas { display: flex; justify-content: space-between; align-items: center; }
-        .kartu { border: 1px solid #ccc; padding: 12px; margin: 12px 0; border-radius: 6px; }
-        .kartu h3 { margin: 0 0 6px; }
-        .status { display: inline-block; background: #eef; padding: 2px 8px; border-radius: 4px; }
-        .aksi form { display: inline-block; margin: 4px 4px 0 0; }
-        .aksi input[type=text] { padding: 6px; width: 180px; }
-        button { padding: 6px 12px; cursor: pointer; }
-        .error { background: #fde8e8; padding: 8px; margin: 8px 0; }
-    </style>
+        <link rel="stylesheet" href="/css/streetorder.css">
 </head>
-<body>
+<body class="lebar">
     <div class="atas">
         <h1>Dashboard Kasir</h1>
         <form method="POST" action="/logout">

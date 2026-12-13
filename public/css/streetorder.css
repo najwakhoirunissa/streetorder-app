@@ -1,0 +1,110 @@
+/* StreetOrder - tema hijau putih. Ubah warna di bagian :root saja. */
+:root {
+    --hijau: #2F7D4F;
+    --hijau-tua: #1F5C38;
+    --hijau-muda: #E8F5EC;
+    --latar: #F6FBF8;
+    --teks: #1F2A24;
+    --abu: #6B7A71;
+    --garis: #D5E6DB;
+    --merah: #C62828;
+    --merah-muda: #FDECEC;
+    --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--latar);
+    color: var(--teks);
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px;
+    line-height: 1.5;
+}
+body.lebar  { max-width: 1000px; }
+body.sempit { max-width: 400px; margin-top: 60px; }
+
+h1 { color: var(--hijau-tua); font-size: 26px; margin: 8px 0 12px; }
+h2 { color: var(--hijau); font-size: 20px; margin: 24px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--hijau-muda); }
+h3 { color: var(--hijau-tua); }
+a  { color: var(--hijau); font-weight: 600; }
+small { color: var(--abu); }
+
+/* ---------- Tombol ---------- */
+button {
+    background: var(--hijau); color: #fff; border: 0; border-radius: 8px;
+    padding: 8px 14px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+button:hover { background: var(--hijau-tua); }
+button:disabled { background: #9DBFAA; cursor: not-allowed; }
+
+form[action$="/hapus"] button,
+form[action$="/batal"] button,
+form[action*="/keranjang/hapus"] button { background: var(--merah); }
+form[action$="/hapus"] button:hover,
+form[action$="/batal"] button:hover,
+form[action*="/keranjang/hapus"] button:hover { background: #8E1B1B; }
+
+form[action="/logout"] button { background: #fff; color: var(--hijau-tua); border: 1px solid var(--hijau); }
+
+/* ---------- Form ---------- */
+label { display: block; margin: 8px 0 4px; }
+input[type=text], input[type=password], input[type=number], input[type=date], select, textarea {
+    border: 1px solid var(--garis); border-radius: 8px; padding: 8px 10px;
+    font: inherit; background: #fff; color: var(--teks);
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--hijau); border-color: var(--hijau); }
+label + input[type=text], label + input[type=password], label + input[type=number],
+label + select, label + textarea { width: 100%; }
+
+fieldset { border: 1px solid var(--garis); border-radius: 10px; background: #fff; padding: 10px 14px; margin: 12px 0; }
+legend { font-weight: 700; color: var(--hijau-tua); text-transform: capitalize; padding: 0 6px; }
+form.inline { display: inline-block; margin: 2px; }
+
+/* ---------- Pesan ---------- */
+.pesan { background: var(--hijau-muda); border-left: 4px solid var(--hijau); padding: 10px 12px; border-radius: 8px; margin: 10px 0; }
+.error { background: var(--merah-muda); border-left: 4px solid var(--merah); padding: 10px 12px; border-radius: 8px; margin: 10px 0; }
+
+/* ---------- Kartu menu (pelanggan) ---------- */
+.item {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    background: #fff; border: 1px solid var(--garis); border-radius: var(--radius);
+    padding: 12px 14px; margin: 8px 0;
+}
+.habis { color: var(--abu); }
+
+/* ---------- Kartu pesanan (kasir) ---------- */
+.atas { display: flex; justify-content: space-between; align-items: center; }
+.kartu { background: #fff; border: 1px solid var(--garis); border-left: 5px solid var(--hijau); border-radius: var(--radius); padding: 14px; margin: 12px 0; box-shadow: 0 1px 3px rgba(31, 92, 56, .08); }
+.kartu h3 { margin: 0 0 6px; }
+.kartu ul { padding-left: 20px; }
+.aksi form { display: inline-block; margin: 4px 4px 0 0; }
+.aksi input[type=text] { width: 180px; }
+.status { display: inline-block; background: var(--hijau-muda); color: var(--hijau-tua); padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+
+/* ---------- Status pesanan ---------- */
+.kotak { background: var(--hijau-muda); border-radius: var(--radius); padding: 14px; margin: 12px 0; }
+.besar { font-size: 22px; font-weight: 700; color: var(--hijau-tua); }
+.qris { background: #fff; border: 2px dashed var(--hijau); border-radius: var(--radius); padding: 14px; margin: 12px 0; text-align: center; }
+
+/* ---------- Tabel ---------- */
+table { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--garis); border-radius: 10px; overflow: hidden; margin-bottom: 16px; }
+th { background: var(--hijau); color: #fff; }
+th, td { padding: 10px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--garis); }
+tr:last-child td { border-bottom: 0; }
+
+/* ---------- Admin ---------- */
+nav { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; background: var(--hijau); padding: 10px 14px; border-radius: 10px; margin-bottom: 16px; color: #fff; }
+nav a, nav strong { color: #fff; text-decoration: none; }
+nav .kanan { margin-left: auto; }
+nav form[action="/logout"] button { background: #fff; color: var(--hijau-tua); }
+.badge { display: inline-block; background: var(--hijau-muda); color: var(--hijau-tua); padding: 2px 10px; border-radius: 999px; font-weight: 600; font-size: 13px; }
+.badge.habis { background: var(--merah-muda); color: var(--merah); }
+img.thumb { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; }
+
+@media (max-width: 480px) {
+    body { padding: 12px; }
+    h1 { font-size: 22px; }
+}

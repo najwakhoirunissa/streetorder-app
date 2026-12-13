@@ -4,14 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Riwayat Hari Ini - StreetOrder</title>
-    <style>
-        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 16px; }
-        table { width: 100%; border-collapse: collapse; }
-        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
-        button { padding: 6px 12px; cursor: pointer; }
-    </style>
+        <link rel="stylesheet" href="/css/streetorder.css">
 </head>
-<body>
+<body class="lebar">
     <h1>Riwayat Pesanan Hari Ini</h1>
     <p><a href="/kasir">&larr; Kembali ke dashboard</a></p>
 

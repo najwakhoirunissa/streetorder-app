@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\MidtransService;
 use App\Models\Menu;
 use App\Models\VarianMenu;
 use App\Models\Pesanan;
@@ -58,8 +59,10 @@ class PesananController extends Controller
         }
 
         // Ambil menu dan varian terbaru dari database (jangan percaya data session)
-        $idMenu = collect($keranjang)->map(function ($i, $k) { return $i['id_menu'] ?? (int) $k; })->unique()->values();
-        $menus  = Menu::whereIn('id_menu', $idMenu)->get()->keyBy('id_menu');
+        $idMenu = collect($keranjang)->map(function ($i, $k) {
+            return $i['id_menu'] ?? (int) $k;
+        })->unique()->values();
+        $menus = Menu::whereIn('id_menu', $idMenu)->get()->keyBy('id_menu');
 
         $idVarian = collect($keranjang)->flatMap(function ($i) {
             return collect($i['varian'] ?? [])->pluck('id');
@@ -138,8 +141,11 @@ class PesananController extends Controller
         return redirect('/pesanan/' . $pesanan->nomor_pesanan);
     }
 
-    public function status($nomor)
+    public function status($nomor, MidtransService $midtrans)
     {
+        // Sinkronkan dulu dengan Midtrans (untuk pesanan online yang belum lunas)
+        $midtrans->sinkron(Pesanan::with('pembayaran')->where('nomor_pesanan', $nomor)->firstOrFail());
+
         $pesanan = Pesanan::with(['detail.menu', 'detail.varian', 'pembayaran', 'meja'])
             ->where('nomor_pesanan', $nomor)->firstOrFail();
 
@@ -154,13 +160,42 @@ class PesananController extends Controller
     }
 
     // Dipanggil JavaScript tiap beberapa detik (AJAX polling)
-    public function statusJson($nomor)
+    public function statusJson($nomor, MidtransService $midtrans)
     {
         $pesanan = Pesanan::with('pembayaran')->where('nomor_pesanan', $nomor)->firstOrFail();
 
+        $midtrans->sinkron($pesanan);
+        $pesanan->refresh();
+
+        $bayar = $pesanan->pembayaran;
+
         return response()->json([
-            'status_pesanan' => self::LABEL_PESANAN[$pesanan->status_pesanan],
-            'status_bayar'   => self::LABEL_BAYAR[$pesanan->pembayaran->status_bayar],
+            'status_pesanan' => self::LABEL_PESANAN[$pesanan->status_pesanan] ?? $pesanan->status_pesanan,
+            'status_bayar'   => self::LABEL_BAYAR[$bayar->status_bayar] ?? $bayar->status_bayar,
+            'perlu_bayar'    => $bayar->metode_bayar === 'online'
+                                && $bayar->status_bayar === 'belum'
+                                && $pesanan->status_pesanan === 'menunggu_pembayaran',
         ]);
+    }
+
+    // Dipanggil tombol "Tampilkan QRIS": membuat QR lewat Midtrans lalu mengirim alamat gambarnya
+    public function qris($nomor, MidtransService $midtrans)
+    {
+        $pesanan = Pesanan::with('pembayaran')->where('nomor_pesanan', $nomor)->firstOrFail();
+        $bayar   = $pesanan->pembayaran;
+
+        if ($bayar->metode_bayar !== 'online'
+            || $bayar->status_bayar !== 'belum'
+            || $pesanan->status_pesanan !== 'menunggu_pembayaran') {
+            return response()->json(['pesan' => 'Pesanan ini tidak perlu dibayar dengan QRIS.'], 422);
+        }
+
+        try {
+            $url = $midtrans->buatQris($pesanan);
+        } catch (\Throwable $e) {
+            return response()->json(['pesan' => $e->getMessage()], 500);
+        }
+
+        return response()->json(['qr' => $url]);
     }
 }

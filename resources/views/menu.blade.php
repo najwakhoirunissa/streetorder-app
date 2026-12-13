@@ -4,14 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Menu Coffee Street</title>
-    <style>
-        body { font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 16px; }
-        .item { display: flex; justify-content: space-between; align-items: center;
-                padding: 8px 0; border-bottom: 1px solid #ddd; }
-        .pesan { background: #e6f7e6; padding: 8px; margin: 8px 0; }
-        .habis { color: #999; }
-        button { padding: 6px 12px; }
-    </style>
+        <link rel="stylesheet" href="/css/streetorder.css">
 </head>
 <body>
     <h1>Menu Coffee Street</h1>

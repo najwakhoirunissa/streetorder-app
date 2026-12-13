@@ -4,15 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Login - StreetOrder</title>
-    <style>
-        body { font-family: Arial, sans-serif; max-width: 360px; margin: 60px auto; padding: 16px; }
-        label { display: block; margin: 12px 0 4px; }
-        input { width: 100%; padding: 8px; box-sizing: border-box; }
-        button { padding: 10px 16px; margin-top: 16px; }
-        .error { background: #fde8e8; padding: 8px; margin: 8px 0; }
-    </style>
+        <link rel="stylesheet" href="/css/streetorder.css">
 </head>
-<body>
+<body class="lebar">
     <h1>Login Staf</h1>
     <p>Khusus kasir dan admin Coffee Street.</p>
 

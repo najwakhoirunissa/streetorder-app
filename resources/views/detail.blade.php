@@ -4,14 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $menu->nama_menu }} - Coffee Street</title>
-    <style>
-        body { font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 16px; }
-        fieldset { margin: 12px 0; padding: 10px 14px; }
-        legend { font-weight: bold; text-transform: capitalize; }
-        label { display: block; margin: 6px 0; }
-        .error { background: #fde8e8; padding: 8px; margin: 8px 0; }
-        button { padding: 10px 16px; }
-    </style>
+        <link rel="stylesheet" href="/css/streetorder.css">
 </head>
 <body>
     <p><a href="/meja/{{ session('token_qr') }}">&larr; Kembali ke menu</a> | <strong>Meja nomor {{ session('nomor_meja') }}</strong></p>
