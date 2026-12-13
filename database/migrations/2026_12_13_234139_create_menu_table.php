@@ -13,13 +13,18 @@ return new class extends Migration
     {
         Schema::create('menu', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('kategori_id')->nullable()->constrained('kategori')->nullOnDelete();
+            $table->unsignedBigInteger('id_kategori')->nullable();
             $table->string('nama');
             $table->text('deskripsi')->nullable();
             $table->integer('harga')->default(0);
             $table->string('gambar')->nullable();
             $table->boolean('tersedia')->default(true);
             $table->timestamps();
+
+            $table->foreign('id_kategori')
+                ->references('id')
+                ->on('kategori')
+                ->nullOnDelete();
         });
     }
 
